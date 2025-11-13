@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', system-ui, sans-serif;
+  color: #2E2D29;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', system-ui, sans-serif;
+}
+
+/* Animated Grid Background */
+.animated-grid {
+  width: 100%;
+  height: 100%;
+  /* Create repeating white boxes with colored gaps */
+  background-image: 
+    /* White boxes - repeating pattern */
+    repeating-linear-gradient(
+      0deg,
+      #FFFFFF 0px,
+      #FFFFFF 56px,
+      transparent 56px,
+      transparent 60px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #FFFFFF 0px,
+      #FFFFFF 56px,
+      transparent 56px,
+      transparent 60px
+    ),
+    /* Orange grid lines */
+    repeating-linear-gradient(
+      0deg,
+      #F7831E 0px,
+      #F7831E 2px,
+      transparent 2px,
+      transparent 60px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #F7831E 0px,
+      #F7831E 2px,
+      transparent 2px,
+      transparent 60px
+    ),
+    /* Dark gray accent lines */
+    repeating-linear-gradient(
+      0deg,
+      #2E2D29 0px,
+      #2E2D29 1px,
+      transparent 1px,
+      transparent 120px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #2E2D29 0px,
+      #2E2D29 1px,
+      transparent 1px,
+      transparent 120px
+    );
+  background-size: 
+    60px 60px,
+    60px 60px,
+    60px 60px,
+    60px 60px,
+    120px 120px,
+    120px 120px;
+  background-position: 
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    30px 30px,
+    30px 30px;
+  animation: gridMove 20s linear infinite;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.6;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.animated-grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(#FFFFFF 54px, transparent 54px),
+    linear-gradient(90deg, #FFFFFF 54px, transparent 54px);
+  background-size: 60px 60px;
+  background-position: 0 0;
+  animation: gridMove 15s linear infinite reverse;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(60px, 60px);
+  }
+}
+
+
+
